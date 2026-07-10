@@ -2,7 +2,7 @@
   "id": "FEAT-002",
   "type": "feat",
   "description": "Implement all remaining core feature pages: Reviewer Manager with full CRUD/search/filter, Daily Study Checklist, Focus Timer (Pomodoro), Quick Notes, and Progress Tracker. Each feature as a separate route under app/.",
-  "status": "pending",
+  "status": "in_progress",
   "steps": [
     "Create app/reviewers/page.tsx - 'use client' Reviewer Manager page with: (a) Add reviewer form/modal with fields for subject, topic, difficulty (Easy/Medium/Hard dropdown), estimated study time, status. (b) List of reviewer cards showing all fields with colored difficulty badges. (c) Edit functionality (inline or modal). (d) Delete with confirmation. (e) Search input filtering by subject/topic. (f) Filter buttons/dropdown by status (All, Not Started, In Progress, Completed). Use semantic <main>/<section>/<article> elements and responsive grid layout.",
     "Create app/components/ReviewerCard.tsx - card component for individual reviewer display with edit/delete actions, difficulty badge coloring (green=easy, yellow=medium, red=hard), status indicator",
