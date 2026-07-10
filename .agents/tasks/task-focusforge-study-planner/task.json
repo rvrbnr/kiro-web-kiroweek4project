@@ -1,0 +1,7 @@
+{
+  "task_id": "task-focusforge-study-planner",
+  "task_description": "Build FocusForge - a student study planner and reviewer organizer web application using Next.js 16, React 19, TypeScript, and Tailwind CSS v4. Features: Dashboard with progress stats, Reviewer Manager with CRUD/search/filter, Daily Study Checklist, Pomodoro Focus Timer, Quick Notes, and Progress Tracker. All data stored in browser localStorage. Responsive design with semantic HTML and blue-purple gradient theme.",
+  "status": "in_progress",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}
