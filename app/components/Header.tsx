@@ -4,7 +4,7 @@ export default function Header() {
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-xl font-bold text-foreground sm:text-2xl">
-            FocusForge
+            Revoria
           </h2>
           <p className="text-sm text-muted">
             Plan smarter. Study better. Track your progress.

@@ -5,7 +5,7 @@ import { QuickNote } from "../types";
 
 export function useQuickNotes() {
   const [notes, setNotes] = useLocalStorage<QuickNote[]>(
-    "focusforge-notes",
+    "revoria-notes",
     []
   );
 
