@@ -15,7 +15,7 @@ function pruneSessions(sessions: StudySession[]): StudySession[] {
 
 export function useStudyTimer() {
   const [sessions, setSessions] = useLocalStorage<StudySession[]>(
-    "focusforge-sessions",
+    "revoria-sessions",
     []
   );
   const [timeRemaining, setTimeRemaining] = useState(DEFAULT_DURATION);

@@ -70,7 +70,7 @@ export default function Sidebar() {
           <span className="text-2xl" aria-hidden="true">
             🎯
           </span>
-          <h1 className="text-xl font-bold text-white">FocusForge</h1>
+          <h1 className="text-xl font-bold text-white">Revoria</h1>
         </div>
 
         {/* Navigation */}

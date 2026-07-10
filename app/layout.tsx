@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FocusForge - Study Planner & Reviewer Organizer",
+  title: "Revoria - Study Planner & Reviewer Organizer",
   description:
     "Plan smarter. Study better. Track your progress. A lightweight study planner and reviewer organizer for students.",
 };
@@ -38,7 +38,7 @@ export default function RootLayout({
             {children}
           </main>
           <footer className="border-t border-card-border px-6 py-3 text-center text-xs text-muted">
-            FocusForge &copy; {new Date().getFullYear()} - Built for students, by students.
+            Revoria &copy; {new Date().getFullYear()} - Built for students, by students.
           </footer>
         </div>
       </body>
