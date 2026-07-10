@@ -1,0 +1,30 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Install Lucide React icon library and completely redesign the global theme, layout, sidebar navigation, and header to implement the cosmic 'Digital Study Observatory' visual identity. This establishes the entire design system and navigation shell that all pages will use.",
+  "status": "in_progress",
+  "steps": [
+    "Run 'bun add lucide-react' to install the Lucide icon library for consistent outline icons",
+    "Rewrite app/globals.css to implement the cosmic dark theme. Replace all existing CSS custom properties with the new palette: --background: #0B1026 (Deep Navy), --background-secondary: #131A3A (Dark Indigo), --foreground: #E8EAED (light text), --primary: #4A90D9 (Cosmic Blue), --secondary: #7B68EE (Soft Purple), --accent-cyan: #00D4FF (Cyan), --accent-gold: #FFD700 (Gold), --card-bg: rgba(19,26,58,0.8), --card-border: rgba(74,144,217,0.15), --muted: #8892B0. Remove the light mode / dark mode media query - this is always dark. Add @keyframes animations for twinkling stars, subtle floating, and glow pulse. Add utility classes for glow effects, card hover states, and gradient text. Maintain the @theme inline block pattern for Tailwind v4 integration.",
+    "Rewrite app/layout.tsx to create the new cosmic layout shell. Update the metadata title to 'Reviora - Digital Study Observatory'. Change the font from Geist to a combination of Inter (body) and Space Grotesk (headings) loaded via next/font/google. The body should have a deep navy background with a subtle animated starfield background using CSS. The layout structure keeps the sidebar + main content pattern but with updated styling. Add a subtle animated stars background layer (pure CSS, positioned fixed behind everything). Ensure semantic HTML with <header>, <nav>, <main>, <aside>, <footer> elements.",
+    "Completely rewrite app/components/Sidebar.tsx to implement the new cosmic navigation. Navigation items should be: Dashboard (home icon), Reviewers (book-open icon), Missions (check-circle icon), Focus Timer (clock icon), Notes (file-text icon), Progress (bar-chart icon). Note: 'Progress' links to '/' since progress is on the dashboard, or it can be a section on the dashboard - keep it linking to '/' for now. Use Lucide React icons instead of emoji. The sidebar should have a translucent dark indigo background with a subtle border glow on the right edge. The brand name should be 'Reviora' with a telescope or star icon. Active nav items should have a glowing left border and a subtle cosmic blue/cyan highlight. Include hover animations with gentle glow. Mobile menu toggle uses a proper icon. The sidebar footer shows 'Explore the Universe of Knowledge'.",
+    "Rewrite app/components/Header.tsx to be a minimal top bar that shows the current page context. It should have a subtle bottom border with a gradient glow effect. Remove the generic tagline. Make it blend with the cosmic theme. On mobile it should be minimal to save space.",
+    "Rewrite app/components/StatsCard.tsx to create glowing cosmic stat cards. Each card should have a dark indigo background with a subtle colored border glow that varies by card. Icons should use Lucide React components passed as props (change the interface to accept a React node for the icon). Add a subtle hover lift effect with increased glow. Use gradient accents for the icon background area.",
+    "Rewrite app/components/ProgressBar.tsx to create a constellation-themed progress visualization. Instead of a plain bar, use a glowing progress track with animated fill. The filled portion should have a gradient from cosmic blue to cyan with a soft glow effect. Add small dot markers along the track that light up as progress increases (like stars in a constellation connecting). Keep the percentage display."
+  ],
+  "acceptance_criteria": [
+    "lucide-react is installed and importable",
+    "The app uses a consistent dark cosmic color scheme with Deep Navy (#0B1026) as primary background",
+    "Navigation sidebar uses Lucide icons with labels for: Dashboard, Reviewers, Missions, Focus Timer, Notes, Progress",
+    "The sidebar has glowing active states and hover effects",
+    "Mobile navigation works with toggle",
+    "An animated starfield background is visible behind the main content",
+    "All layout sections use semantic HTML elements",
+    "The build succeeds with no TypeScript errors"
+  ],
+  "verification": [
+    "Run 'cd /projects/sandbox/kiro-web-kiroweek4project && bunx next build' and confirm successful compilation of all routes"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

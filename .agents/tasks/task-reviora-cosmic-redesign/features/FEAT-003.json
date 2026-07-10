@@ -1,0 +1,26 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Redesign the Tasks page (Daily Checklist as Mission Objectives), Focus Timer page (as Launch Console), and Quick Notes page (as Digital Research Logs) with the cosmic observatory theme.",
+  "status": "pending",
+  "steps": [
+    "Rewrite app/tasks/page.tsx as 'Today's Mission Objectives'. The page title should be something like 'Mission Objectives' with a Target or CheckCircle Lucide icon. The add-task form should have a dark input with glowing focus state. The progress summary card should show 'Mission Progress' with a glowing progress bar. Task items should be styled as mission objective cards - dark background, subtle left border that changes color when completed (gray when pending, glowing green/cyan when done). Completed tasks should have a smooth strikethrough animation and a subtle opacity reduction. The checkbox should be custom-styled to match the cosmic theme (glow when checked). Delete button uses a Lucide Trash2 icon. Empty state: 'No mission objectives set. Define your goals for today!' Preserve all existing addTask, toggleTask, deleteTask functionality.",
+    "Rewrite app/timer/page.tsx as a 'Launch Console'. The title should be 'Launch Console' or 'Focus Launch'. When the timer is not running, the status text should say 'Ready for Launch'. When running: 'Mission Active'. When complete: 'Mission Complete'. The circular timer should have a glowing ring effect - the progress circle should glow with cosmic blue when running and green when complete. Add a soft pulsing glow animation around the timer when active. The Start button should say 'Launch Focus Session' with a rocket or play icon, styled with a bright gradient glow. Pause shows 'Hold Mission'. Reset shows 'Abort Mission' or just 'Reset'. The completion message should say 'Mission accomplished! Take a 5-minute orbital break.' The session stats section should be styled as 'Mission Log' with glowing stat cards. Keep all existing timer logic from useStudyTimer untouched.",
+    "Rewrite app/notes/page.tsx as 'Research Logs' or 'Digital Research Logs'. The page title should use a FileText or BookOpen Lucide icon with text like 'Research Logs'. The add-note form should resemble a log entry form with a dark textarea that has a glowing cyan border on focus. Notes should be displayed as floating log cards with a dark translucent background, subtle glow borders, and a slight hover lift effect. Each note card should show the content with a timestamp at the bottom styled as 'Log Entry: [date]'. Edit and Delete buttons use Lucide icons (Edit3, Trash2). The delete confirmation uses the same dark overlay pattern as reviewers. Empty state: 'No research logs recorded. Begin documenting your discoveries!' Preserve all existing note CRUD functionality from useQuickNotes."
+  ],
+  "acceptance_criteria": [
+    "Tasks page displays as 'Mission Objectives' with all CRUD operations working (add, toggle complete, delete)",
+    "Completed tasks show smooth visual feedback (strikethrough, color change)",
+    "Timer page shows as a 'Launch Console' with themed button labels (Launch Focus Session, Mission Active, etc.)",
+    "Timer circular progress ring has glow effects during active state",
+    "Notes page shows as 'Research Logs' with floating card design",
+    "All three pages use responsive Tailwind classes and semantic HTML",
+    "All existing localStorage-backed functionality is preserved (tasks, timer sessions, notes)",
+    "Build succeeds with no TypeScript errors"
+  ],
+  "verification": [
+    "Run 'cd /projects/sandbox/kiro-web-kiroweek4project && bunx next build' and confirm successful compilation of all routes"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

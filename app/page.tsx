@@ -5,6 +5,7 @@ import { useStudyTasks } from "./hooks/useStudyTasks";
 import { useStudyTimer } from "./hooks/useStudyTimer";
 import StatsCard from "./components/StatsCard";
 import ProgressBar from "./components/ProgressBar";
+import { BookOpen, CheckCircle, Clock, Target } from "lucide-react";
 
 export default function Dashboard() {
   const { reviewers, completedCount: completedReviewers } = useReviewers();
@@ -34,12 +35,12 @@ export default function Dashboard() {
       <section aria-labelledby="welcome-heading">
         <h1
           id="welcome-heading"
-          className="text-2xl font-bold text-foreground sm:text-3xl"
+          className="font-heading text-2xl font-bold text-foreground sm:text-3xl"
         >
-          Welcome back! 👋
+          Welcome back, Explorer
         </h1>
         <p className="mt-1 text-muted">
-          Here is your study overview for today. Keep up the great work!
+          Here is your study overview for today. Keep charting new constellations!
         </p>
       </section>
 
@@ -50,22 +51,22 @@ export default function Dashboard() {
         </h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatsCard
-            icon="📚"
+            icon={<BookOpen className="h-6 w-6" />}
             label="Total Reviewers"
             value={totalReviewers}
           />
           <StatsCard
-            icon="✅"
+            icon={<CheckCircle className="h-6 w-6" />}
             label="Tasks Completed"
             value={`${completedTasks}/${totalTasks}`}
           />
           <StatsCard
-            icon="⏱️"
+            icon={<Clock className="h-6 w-6" />}
             label="Study Time Today"
             value={formatStudyTime(todayStudyMinutes)}
           />
           <StatsCard
-            icon="🎯"
+            icon={<Target className="h-6 w-6" />}
             label="Reviewers Done"
             value={`${completedReviewers}/${totalReviewers}`}
           />
@@ -75,11 +76,11 @@ export default function Dashboard() {
       {/* Progress Section */}
       <section
         aria-labelledby="progress-heading"
-        className="rounded-xl border border-card-border bg-card-bg p-6 shadow-sm"
+        className="rounded-xl border border-card-border bg-card-bg p-6 backdrop-blur-sm card-hover"
       >
         <h2
           id="progress-heading"
-          className="mb-4 text-lg font-semibold text-foreground"
+          className="font-heading mb-4 text-lg font-semibold text-foreground"
         >
           Today&apos;s Progress
         </h2>

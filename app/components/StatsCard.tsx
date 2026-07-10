@@ -1,13 +1,13 @@
 interface StatsCardProps {
-  icon: string;
+  icon: React.ReactNode;
   label: string;
   value: string | number;
 }
 
 export default function StatsCard({ icon, label, value }: StatsCardProps) {
   return (
-    <article className="flex items-center gap-4 rounded-xl border border-card-border bg-card-bg p-5 shadow-sm transition-shadow hover:shadow-md">
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-gradient-start to-gradient-end text-xl">
+    <article className="card-hover flex items-center gap-4 rounded-xl border border-card-border bg-card-bg p-5 backdrop-blur-sm">
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary/20 to-accent-cyan/20 text-primary">
         <span aria-hidden="true">{icon}</span>
       </div>
       <div className="min-w-0">
