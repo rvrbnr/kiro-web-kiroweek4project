@@ -47,7 +47,7 @@ export default function ProgressBar({ percentage, label }: ProgressBarProps) {
         </div>
 
         {/* Constellation dots */}
-        <div className="absolute inset-0 flex items-center pointer-events-none" aria-hidden="true">
+        <div className="absolute inset-0 overflow-hidden flex items-center pointer-events-none" aria-hidden="true">
           {dots.map((dot, i) => (
             <div
               key={i}

@@ -9,7 +9,6 @@ import {
   CheckCircle,
   Clock,
   FileText,
-  BarChart3,
   Telescope,
   Menu,
   X,
@@ -21,25 +20,38 @@ const navItems = [
   { href: "/tasks", label: "Missions", icon: CheckCircle },
   { href: "/timer", label: "Focus Timer", icon: Clock },
   { href: "/notes", label: "Notes", icon: FileText },
-  { href: "/", label: "Progress", icon: BarChart3 },
 ];
+
+const pageNames: Record<string, string> = {
+  "/": "Dashboard",
+  "/reviewers": "Reviewers",
+  "/tasks": "Missions",
+  "/timer": "Focus Timer",
+  "/notes": "Notes",
+};
 
 export default function Sidebar() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+  const currentPage = pageNames[pathname] || "Dashboard";
 
   return (
     <>
-      {/* Mobile hamburger button */}
-      <button
-        type="button"
-        onClick={() => setIsOpen(!isOpen)}
-        className="fixed top-4 left-4 z-50 rounded-lg bg-background-secondary p-2 text-accent-cyan shadow-lg md:hidden border border-card-border"
-        aria-label="Toggle navigation menu"
-        aria-expanded={isOpen}
-      >
-        {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-      </button>
+      {/* Mobile top bar with hamburger and page title */}
+      <div className="fixed top-0 left-0 right-0 z-50 flex items-center gap-3 bg-background-secondary/95 backdrop-blur-md border-b border-card-border px-4 py-3 md:hidden">
+        <button
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          className="rounded-lg bg-background-secondary p-2 text-accent-cyan border border-card-border"
+          aria-label="Toggle navigation menu"
+          aria-expanded={isOpen}
+        >
+          {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+        <span className="font-heading text-sm font-semibold text-foreground">
+          {currentPage}
+        </span>
+      </div>
 
       {/* Mobile overlay */}
       {isOpen && (
@@ -67,14 +79,11 @@ export default function Sidebar() {
         {/* Navigation */}
         <nav aria-label="Main navigation" className="flex-1 px-3">
           <ul className="space-y-1">
-            {navItems.map((item, index) => {
-              const isActive =
-                item.label === "Progress"
-                  ? false
-                  : pathname === item.href;
+            {navItems.map((item) => {
+              const isActive = pathname === item.href;
               const Icon = item.icon;
               return (
-                <li key={`${item.href}-${item.label}-${index}`}>
+                <li key={item.href}>
                   <Link
                     href={item.href}
                     onClick={() => setIsOpen(false)}
