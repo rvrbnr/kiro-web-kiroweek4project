@@ -50,13 +50,15 @@ export default function ReviewerForm({
     });
   };
 
+  const inputClasses =
+    "w-full rounded-lg border border-card-border bg-background-secondary px-4 py-2.5 text-foreground placeholder:text-muted/60 transition-all duration-200 focus:border-accent-cyan/50 focus:ring-1 focus:ring-accent-cyan/30 focus:shadow-[0_0_12px_rgba(0,212,255,0.15)] focus:outline-none";
+
+  const labelClasses = "mb-1.5 block text-sm font-medium text-foreground/90";
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <label
-          htmlFor="reviewer-subject"
-          className="mb-1 block text-sm font-medium text-foreground"
-        >
+        <label htmlFor="reviewer-subject" className={labelClasses}>
           Subject
         </label>
         <input
@@ -65,18 +67,17 @@ export default function ReviewerForm({
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
           placeholder="e.g., Mathematics"
-          className="w-full rounded-lg border border-card-border bg-card-bg px-4 py-2 text-foreground placeholder:text-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          className={inputClasses}
         />
         {errors.subject && (
-          <p className="mt-1 text-xs text-red-500">{errors.subject}</p>
+          <p className="mt-1.5 text-xs text-red-400 [text-shadow:0_0_8px_rgba(239,68,68,0.3)]">
+            {errors.subject}
+          </p>
         )}
       </div>
 
       <div>
-        <label
-          htmlFor="reviewer-topic"
-          className="mb-1 block text-sm font-medium text-foreground"
-        >
+        <label htmlFor="reviewer-topic" className={labelClasses}>
           Topic
         </label>
         <input
@@ -85,19 +86,18 @@ export default function ReviewerForm({
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
           placeholder="e.g., Calculus - Integration"
-          className="w-full rounded-lg border border-card-border bg-card-bg px-4 py-2 text-foreground placeholder:text-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          className={inputClasses}
         />
         {errors.topic && (
-          <p className="mt-1 text-xs text-red-500">{errors.topic}</p>
+          <p className="mt-1.5 text-xs text-red-400 [text-shadow:0_0_8px_rgba(239,68,68,0.3)]">
+            {errors.topic}
+          </p>
         )}
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label
-            htmlFor="reviewer-difficulty"
-            className="mb-1 block text-sm font-medium text-foreground"
-          >
+          <label htmlFor="reviewer-difficulty" className={labelClasses}>
             Difficulty
           </label>
           <select
@@ -106,7 +106,7 @@ export default function ReviewerForm({
             onChange={(e) =>
               setDifficulty(e.target.value as Reviewer["difficulty"])
             }
-            className="w-full rounded-lg border border-card-border bg-card-bg px-4 py-2 text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+            className={inputClasses}
           >
             <option value="easy">Easy</option>
             <option value="medium">Medium</option>
@@ -115,10 +115,7 @@ export default function ReviewerForm({
         </div>
 
         <div>
-          <label
-            htmlFor="reviewer-time"
-            className="mb-1 block text-sm font-medium text-foreground"
-          >
+          <label htmlFor="reviewer-time" className={labelClasses}>
             Estimated Time (min)
           </label>
           <input
@@ -128,26 +125,25 @@ export default function ReviewerForm({
             value={estimatedTime}
             onChange={(e) => setEstimatedTime(e.target.value)}
             placeholder="30"
-            className="w-full rounded-lg border border-card-border bg-card-bg px-4 py-2 text-foreground placeholder:text-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+            className={inputClasses}
           />
           {errors.estimatedTime && (
-            <p className="mt-1 text-xs text-red-500">{errors.estimatedTime}</p>
+            <p className="mt-1.5 text-xs text-red-400 [text-shadow:0_0_8px_rgba(239,68,68,0.3)]">
+              {errors.estimatedTime}
+            </p>
           )}
         </div>
       </div>
 
       <div>
-        <label
-          htmlFor="reviewer-status"
-          className="mb-1 block text-sm font-medium text-foreground"
-        >
+        <label htmlFor="reviewer-status" className={labelClasses}>
           Status
         </label>
         <select
           id="reviewer-status"
           value={status}
           onChange={(e) => setStatus(e.target.value as Reviewer["status"])}
-          className="w-full rounded-lg border border-card-border bg-card-bg px-4 py-2 text-foreground focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          className={inputClasses}
         >
           <option value="not-started">Not Started</option>
           <option value="in-progress">In Progress</option>
@@ -155,17 +151,17 @@ export default function ReviewerForm({
         </select>
       </div>
 
-      <div className="flex items-center gap-3 pt-2">
+      <div className="flex items-center gap-3 pt-3">
         <button
           type="submit"
-          className="rounded-lg bg-gradient-to-r from-gradient-start to-gradient-end px-5 py-2 text-sm font-medium text-white shadow-sm transition-opacity hover:opacity-90"
+          className="rounded-lg bg-gradient-to-r from-primary to-accent-cyan px-6 py-2.5 text-sm font-medium text-white shadow-[0_0_12px_rgba(0,212,255,0.3)] transition-all duration-200 hover:shadow-[0_0_20px_rgba(0,212,255,0.5)] hover:brightness-110"
         >
-          {initialData ? "Update Reviewer" : "Add Reviewer"}
+          {initialData ? "Update Mission" : "Launch Mission"}
         </button>
         <button
           type="button"
           onClick={onCancel}
-          className="rounded-lg border border-card-border px-5 py-2 text-sm font-medium text-muted transition-colors hover:bg-card-bg hover:text-foreground"
+          className="rounded-lg border border-card-border px-6 py-2.5 text-sm font-medium text-muted transition-colors hover:border-muted/50 hover:text-foreground"
         >
           Cancel
         </button>

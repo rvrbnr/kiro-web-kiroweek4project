@@ -1,0 +1,26 @@
+{
+  "id": "FEAT-004",
+  "type": "fix",
+  "description": "Address all 5 issues from the code review: remove dead Progress nav link, add mobile page-context indicator, add prefers-reduced-motion handling, fix ProgressBar dot overflow, and fix select dropdown appearance in dark theme.",
+  "status": "completed",
+  "steps": [
+    "Remove the dead 'Progress' nav link from Sidebar.tsx that routes to / (same as Dashboard) and can never be active",
+    "Add a mobile page-context indicator so mobile users see the current page name alongside or near the hamburger button",
+    "Add a @media (prefers-reduced-motion: reduce) rule in globals.css to disable starfield animations and other motion",
+    "Fix ProgressBar dot overflow by adding overflow-hidden to the relative wrapper",
+    "Add color-scheme: dark to the root or select elements to fix native dropdown appearance in dark theme"
+  ],
+  "acceptance_criteria": [
+    "Sidebar no longer contains a 'Progress' nav item",
+    "Mobile users see the current page name without opening the sidebar",
+    "Users with prefers-reduced-motion: reduce do not see starfield animations",
+    "ProgressBar dots do not extend beyond the container bounds",
+    "Native select dropdowns use dark-themed OS styling",
+    "Build succeeds with no TypeScript errors"
+  ],
+  "verification": [
+    "Run 'cd /projects/sandbox/kiro-web-kiroweek4project && bunx next build' and confirm successful compilation"
+  ],
+  "blocked_reason": null,
+  "findings": "All 5 review issues fixed: (1) Removed dead Progress nav link and BarChart3 import. (2) Replaced floating hamburger button with a full-width mobile top bar showing the current page name. (3) Added prefers-reduced-motion media query disabling starfield, float, glow-pulse animations and card-hover transitions. (4) Added overflow-hidden to the ProgressBar constellation dots container. (5) Added color-scheme: dark to :root so native select dropdowns use dark OS styling. Build passes on all 5 routes."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Redesign the Dashboard (app/page.tsx) as a Mission Control interface with exploration-themed widgets, and redesign the Reviewer Manager (app/reviewers/page.tsx) with futuristic mission card styling including ReviewerCard and ReviewerForm components.",
+  "status": "completed",
+  "steps": [
+    "Rewrite app/page.tsx (Dashboard) as a 'Mission Control' interface. Rename sections creatively: 'Today's Mission' (welcome area with a cosmic greeting), 'Knowledge Progress' (the overall progress section redesigned as a constellation progress visualization), 'Active Subjects' or 'Learning Galaxy' (showing reviewer stats in a visually engaging layout), 'Focus Session' summary (study time today), 'Mission Log' (quick summary of recent activity). Use the StatsCard component with Lucide icons (Telescope, BookOpen, Clock, Target). The progress section should use the updated ProgressBar component. Add floating card layouts with glow effects. Maintain all existing data logic from useReviewers, useStudyTasks, useStudyTimer hooks. Use responsive Tailwind grid classes (grid-cols-1 sm:grid-cols-2 lg:grid-cols-4). Wrap sections in semantic HTML (<section> with aria-labelledby).",
+    "Rewrite app/components/ReviewerCard.tsx as a futuristic mission card. The card should have: a dark indigo background with a subtle border that glows based on difficulty (green glow for easy, gold/amber glow for medium, red/pink glow for hard). Display subject as the main title, topic below it, difficulty as a glowing badge, estimated study time with a clock icon, and status with a colored indicator. Add a subtle hover effect that lifts the card and increases the border glow. Edit/Delete buttons should be styled as small icon buttons with tooltips. Use Lucide icons (Edit3, Trash2, Clock, BookOpen).",
+    "Rewrite app/components/ReviewerForm.tsx to match the cosmic theme. Form inputs should have dark backgrounds with glowing focus states (border glows cyan on focus). Select dropdowns should match the dark theme. The submit button should have a gradient glow effect. Labels should be light colored and readable. Error messages styled with a subtle red glow. Maintain all existing validation logic and form state.",
+    "Rewrite app/reviewers/page.tsx to use the cosmic theme. The page header should say 'Mission Library' or 'Study Missions' with a Lucide icon. The 'Add Reviewer' button should glow with a gradient. Search input should have a dark background with a glowing focus state and a search icon from Lucide. Filter buttons should have pill shapes with glow on active state. The reviewer cards grid should use responsive columns. The empty state should show a cosmic-themed message (e.g., 'No missions discovered yet. Begin your exploration!'). Preserve all existing CRUD, search, and filter functionality from the useReviewers hook. The delete confirmation overlay should have a dark translucent background with a glowing card."
+  ],
+  "acceptance_criteria": [
+    "Dashboard displays all existing data (reviewers count, tasks count, study time, progress percentage) with cosmic-themed widgets",
+    "Dashboard sections have creative space-themed names (Today's Mission, Knowledge Progress, etc.)",
+    "Reviewer cards display subject, topic, difficulty (with colored glow indicators), estimated time, and status",
+    "Reviewer cards have hover effects with lift and glow",
+    "ReviewerForm maintains full validation and CRUD functionality",
+    "Reviewers page preserves search and filter functionality",
+    "All pages use responsive Tailwind classes and semantic HTML",
+    "Build succeeds with no TypeScript errors"
+  ],
+  "verification": [
+    "Run 'cd /projects/sandbox/kiro-web-kiroweek4project && bunx next build' and confirm successful compilation of all routes"
+  ],
+  "blocked_reason": null,
+  "findings": "Build succeeds. Dashboard uses Telescope, Target, Clock, BookOpen from lucide-react. ReviewerCard uses Edit3, Trash2, Clock, BookOpen. Reviewers page uses Library, Search, Plus, Rocket. All difficulty glow colors implemented via arbitrary Tailwind shadow values. Filter buttons use rounded-full for pill shape. Form inputs use bg-background-secondary for darker input fields. The gradient-text utility class from globals.css is reused for page headings."
+}

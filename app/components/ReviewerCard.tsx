@@ -1,4 +1,5 @@
 import { Reviewer } from "../types";
+import { Edit3, Trash2, Clock, BookOpen } from "lucide-react";
 
 interface ReviewerCardProps {
   reviewer: Reviewer;
@@ -6,10 +7,18 @@ interface ReviewerCardProps {
   onDelete: (id: string) => void;
 }
 
-const difficultyColors: Record<Reviewer["difficulty"], string> = {
-  easy: "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300",
-  medium: "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300",
-  hard: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300",
+const difficultyGlow: Record<Reviewer["difficulty"], string> = {
+  easy: "border-green-500/30 hover:border-green-400/60 hover:shadow-[0_0_20px_rgba(74,222,128,0.2)]",
+  medium:
+    "border-amber-500/30 hover:border-amber-400/60 hover:shadow-[0_0_20px_rgba(255,215,0,0.2)]",
+  hard: "border-red-500/30 hover:border-red-400/60 hover:shadow-[0_0_20px_rgba(239,68,68,0.2)]",
+};
+
+const difficultyBadge: Record<Reviewer["difficulty"], string> = {
+  easy: "bg-green-500/10 text-green-400 shadow-[0_0_8px_rgba(74,222,128,0.2)]",
+  medium:
+    "bg-amber-500/10 text-amber-400 shadow-[0_0_8px_rgba(255,215,0,0.2)]",
+  hard: "bg-red-500/10 text-red-400 shadow-[0_0_8px_rgba(239,68,68,0.2)]",
 };
 
 const statusLabels: Record<Reviewer["status"], string> = {
@@ -18,10 +27,10 @@ const statusLabels: Record<Reviewer["status"], string> = {
   completed: "Completed",
 };
 
-const statusColors: Record<Reviewer["status"], string> = {
-  "not-started": "bg-gray-100 text-gray-600 dark:bg-gray-800/50 dark:text-gray-300",
-  "in-progress": "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300",
-  completed: "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300",
+const statusIndicator: Record<Reviewer["status"], string> = {
+  "not-started": "bg-muted/50",
+  "in-progress": "bg-accent-cyan shadow-[0_0_6px_rgba(0,212,255,0.6)]",
+  completed: "bg-green-400 shadow-[0_0_6px_rgba(74,222,128,0.6)]",
 };
 
 export default function ReviewerCard({
@@ -30,46 +39,71 @@ export default function ReviewerCard({
   onDelete,
 }: ReviewerCardProps) {
   return (
-    <article className="flex flex-col justify-between rounded-xl border border-card-border bg-card-bg p-5 shadow-sm transition-shadow hover:shadow-md">
+    <article
+      className={`group flex flex-col justify-between rounded-xl border bg-card-bg p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 ${difficultyGlow[reviewer.difficulty]}`}
+    >
       <div>
-        <div className="mb-3 flex flex-wrap items-center gap-2">
+        {/* Subject title */}
+        <div className="mb-2 flex items-start justify-between gap-2">
+          <h3 className="font-heading text-lg font-semibold text-foreground">
+            {reviewer.subject}
+          </h3>
+          <div className="flex shrink-0 gap-1 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+            <button
+              type="button"
+              onClick={() => onEdit(reviewer)}
+              className="rounded-lg p-1.5 text-muted transition-colors hover:bg-primary/10 hover:text-primary"
+              aria-label={`Edit ${reviewer.subject} - ${reviewer.topic}`}
+              title="Edit"
+            >
+              <Edit3 className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onDelete(reviewer.id)}
+              className="rounded-lg p-1.5 text-muted transition-colors hover:bg-red-500/10 hover:text-red-400"
+              aria-label={`Delete ${reviewer.subject} - ${reviewer.topic}`}
+              title="Delete"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+
+        {/* Topic */}
+        <div className="mb-3 flex items-center gap-1.5">
+          <BookOpen
+            className="h-3.5 w-3.5 shrink-0 text-muted"
+            aria-hidden="true"
+          />
+          <p className="text-sm text-muted">{reviewer.topic}</p>
+        </div>
+
+        {/* Difficulty badge */}
+        <div className="mb-3">
           <span
-            className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${difficultyColors[reviewer.difficulty]}`}
+            className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${difficultyBadge[reviewer.difficulty]}`}
           >
             {reviewer.difficulty}
           </span>
-          <span
-            className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${statusColors[reviewer.status]}`}
-          >
-            {statusLabels[reviewer.status]}
-          </span>
         </div>
-        <h3 className="text-lg font-semibold text-foreground">
-          {reviewer.subject}
-        </h3>
-        <p className="mt-1 text-sm text-muted">{reviewer.topic}</p>
-        <p className="mt-2 text-xs text-muted">
-          Estimated: {reviewer.estimatedTime} min
-        </p>
+
+        {/* Estimated time */}
+        <div className="flex items-center gap-1.5 text-xs text-muted">
+          <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>{reviewer.estimatedTime} min estimated</span>
+        </div>
       </div>
 
-      <div className="mt-4 flex items-center gap-2 border-t border-card-border pt-3">
-        <button
-          type="button"
-          onClick={() => onEdit(reviewer)}
-          className="rounded-lg px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/10"
-          aria-label={`Edit ${reviewer.subject} - ${reviewer.topic}`}
-        >
-          Edit
-        </button>
-        <button
-          type="button"
-          onClick={() => onDelete(reviewer.id)}
-          className="rounded-lg px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20"
-          aria-label={`Delete ${reviewer.subject} - ${reviewer.topic}`}
-        >
-          Delete
-        </button>
+      {/* Status */}
+      <div className="mt-4 flex items-center gap-2 border-t border-card-border/50 pt-3">
+        <div
+          className={`h-2 w-2 rounded-full ${statusIndicator[reviewer.status]}`}
+          aria-hidden="true"
+        />
+        <span className="text-xs font-medium text-muted">
+          {statusLabels[reviewer.status]}
+        </span>
       </div>
     </article>
   );
