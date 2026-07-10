@@ -6,7 +6,7 @@ import { StudyTask } from "../types";
 
 export function useStudyTasks() {
   const [tasks, setTasks] = useLocalStorage<StudyTask[]>(
-    "focusforge-tasks",
+    "revoria-tasks",
     []
   );
 

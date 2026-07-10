@@ -6,7 +6,7 @@ import { Reviewer } from "../types";
 
 export function useReviewers() {
   const [reviewers, setReviewers] = useLocalStorage<Reviewer[]>(
-    "focusforge-reviewers",
+    "revoria-reviewers",
     []
   );
   const [searchQuery, setSearchQuery] = useState("");
