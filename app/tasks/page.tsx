@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useStudyTasks } from "../hooks/useStudyTasks";
+import { Target, CheckCircle, Plus, Trash2 } from "lucide-react";
 
 export default function TasksPage() {
   const { tasks, completedCount, addTask, toggleTask, deleteTask } =
@@ -17,97 +18,149 @@ export default function TasksPage() {
   };
 
   const totalTasks = tasks.length;
+  const progressPercent =
+    totalTasks > 0 ? Math.round((completedCount / totalTasks) * 100) : 0;
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       {/* Page Header */}
       <section aria-labelledby="tasks-heading">
-        <h1
-          id="tasks-heading"
-          className="text-2xl font-bold text-foreground sm:text-3xl"
-        >
-          Daily Study Checklist ✅
-        </h1>
-        <p className="mt-1 text-muted">
-          Add and manage your study tasks for today.
-        </p>
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-primary/20 to-accent-cyan/20">
+            <Target className="h-5 w-5 text-primary" aria-hidden="true" />
+          </div>
+          <div>
+            <h1
+              id="tasks-heading"
+              className="font-heading text-2xl font-bold text-foreground sm:text-3xl"
+            >
+              <span className="gradient-text">Mission Objectives</span>
+            </h1>
+            <p className="mt-0.5 text-sm text-muted">
+              Define and conquer your daily goals.
+            </p>
+          </div>
+        </div>
       </section>
 
       {/* Add Task Form */}
-      <section aria-label="Add a new task">
+      <section aria-label="Add a new mission objective">
         <form
           onSubmit={handleAddTask}
           className="flex flex-col gap-3 sm:flex-row"
         >
+          <label htmlFor="new-task" className="sr-only">
+            New objective text
+          </label>
           <input
+            id="new-task"
             type="text"
             value={newTaskText}
             onChange={(e) => setNewTaskText(e.target.value)}
-            placeholder="Enter a new task..."
+            placeholder="Enter a new objective..."
             aria-label="New task text"
-            className="flex-1 rounded-lg border border-card-border bg-card-bg px-4 py-2.5 text-foreground placeholder:text-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+            className="flex-1 rounded-lg border border-card-border bg-background-secondary px-4 py-2.5 text-foreground placeholder:text-muted/60 transition-all duration-200 focus:border-accent-cyan/50 focus:shadow-[0_0_12px_rgba(0,212,255,0.15)] focus:ring-1 focus:ring-accent-cyan/30 focus:outline-none"
           />
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-gradient-start to-gradient-end px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-opacity hover:opacity-90"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-primary to-accent-cyan px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_12px_rgba(0,212,255,0.3)] transition-all duration-200 hover:shadow-[0_0_20px_rgba(0,212,255,0.5)] hover:brightness-110"
           >
-            <span aria-hidden="true">+</span>
-            Add Task
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            Add Objective
           </button>
         </form>
       </section>
 
-      {/* Summary */}
+      {/* Mission Progress */}
       <section
-        aria-label="Tasks summary"
-        className="rounded-xl border border-card-border bg-card-bg p-4 shadow-sm"
+        aria-label="Mission progress"
+        className="rounded-xl border border-card-border bg-card-bg p-5 shadow-sm backdrop-blur-sm"
       >
         <div className="flex items-center justify-between">
-          <p className="text-sm font-medium text-foreground">
-            Progress: {completedCount} / {totalTasks} completed
-          </p>
-          <span className="text-sm font-semibold text-primary">
-            {totalTasks > 0
-              ? `${Math.round((completedCount / totalTasks) * 100)}%`
-              : "0%"}
+          <div className="flex items-center gap-2">
+            <CheckCircle
+              className="h-4 w-4 text-accent-cyan"
+              aria-hidden="true"
+            />
+            <p className="text-sm font-medium text-foreground">
+              Mission Progress
+            </p>
+          </div>
+          <span className="text-sm font-semibold text-accent-cyan">
+            {completedCount} / {totalTasks} complete ({progressPercent}%)
           </span>
         </div>
-        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-card-border">
+        <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-background-secondary">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-gradient-start to-gradient-end transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-primary to-accent-cyan transition-all duration-500"
             style={{
-              width: totalTasks > 0 ? `${(completedCount / totalTasks) * 100}%` : "0%",
+              width: `${progressPercent}%`,
+              boxShadow:
+                progressPercent > 0
+                  ? "0 0 8px rgba(0, 212, 255, 0.5)"
+                  : "none",
             }}
           />
         </div>
       </section>
 
       {/* Tasks List */}
-      <section aria-label="Tasks list">
+      <section aria-label="Mission objectives list">
         {tasks.length === 0 ? (
-          <div className="rounded-xl border border-card-border bg-card-bg p-10 text-center">
-            <p className="text-lg text-muted">
-              No tasks yet. Add a task to get started!
+          <div className="rounded-xl border border-card-border bg-card-bg p-12 text-center backdrop-blur-sm">
+            <Target
+              className="mx-auto mb-3 h-10 w-10 text-muted/40"
+              aria-hidden="true"
+            />
+            <p className="text-lg font-medium text-foreground/70">
+              No mission objectives set.
+            </p>
+            <p className="mt-1 text-sm text-muted">
+              Define your goals for today!
             </p>
           </div>
         ) : (
-          <ul className="space-y-2">
+          <ul className="space-y-2" role="list">
             {tasks.map((task) => (
               <li
                 key={task.id}
-                className="flex items-center gap-3 rounded-xl border border-card-border bg-card-bg p-4 shadow-sm transition-shadow hover:shadow-md"
+                className={`group flex items-center gap-3 rounded-xl border bg-card-bg p-4 backdrop-blur-sm transition-all duration-300 ${
+                  task.completed
+                    ? "border-green-500/30 shadow-[0_0_8px_rgba(34,197,94,0.1)]"
+                    : "border-card-border hover:border-primary/30 hover:shadow-[0_0_12px_rgba(74,144,217,0.15)]"
+                }`}
+                style={{
+                  borderLeftWidth: "3px",
+                  borderLeftColor: task.completed
+                    ? "rgba(34, 197, 94, 0.6)"
+                    : "rgba(136, 146, 176, 0.3)",
+                }}
               >
-                <input
-                  type="checkbox"
-                  checked={task.completed}
-                  onChange={() => toggleTask(task.id)}
-                  className="h-5 w-5 shrink-0 rounded border-card-border accent-primary"
-                  aria-label={`Mark "${task.text}" as ${task.completed ? "incomplete" : "complete"}`}
-                />
+                <label className="relative flex cursor-pointer items-center">
+                  <input
+                    type="checkbox"
+                    checked={task.completed}
+                    onChange={() => toggleTask(task.id)}
+                    className="peer sr-only"
+                    aria-label={`Mark "${task.text}" as ${task.completed ? "incomplete" : "complete"}`}
+                  />
+                  <span
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-all duration-300 ${
+                      task.completed
+                        ? "border-green-500 bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.5)]"
+                        : "border-muted/50 bg-background-secondary hover:border-primary"
+                    }`}
+                    aria-hidden="true"
+                  >
+                    {task.completed && (
+                      <CheckCircle className="h-3.5 w-3.5 text-white" />
+                    )}
+                  </span>
+                </label>
                 <span
-                  className={`flex-1 text-sm ${
+                  className={`flex-1 text-sm transition-all duration-300 ${
                     task.completed
-                      ? "text-muted line-through"
+                      ? "text-muted line-through opacity-60"
                       : "text-foreground"
                   }`}
                 >
@@ -116,23 +169,10 @@ export default function TasksPage() {
                 <button
                   type="button"
                   onClick={() => deleteTask(task.id)}
-                  className="shrink-0 rounded-lg p-1.5 text-muted transition-colors hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 dark:hover:text-red-400"
+                  className="shrink-0 rounded-lg p-1.5 text-muted/50 opacity-0 transition-all duration-200 hover:bg-red-500/10 hover:text-red-400 group-hover:opacity-100"
                   aria-label={`Delete task: ${task.text}`}
                 >
-                  <svg
-                    className="h-4 w-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                    />
-                  </svg>
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />
                 </button>
               </li>
             ))}
