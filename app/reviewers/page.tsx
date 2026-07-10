@@ -47,7 +47,7 @@ export default function ReviewersPage() {
   ];
 
   return (
-    <main className="mx-auto max-w-5xl space-y-6">
+    <div className="mx-auto max-w-5xl space-y-6">
       {/* Page Header */}
       <section aria-labelledby="reviewers-heading">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -200,6 +200,6 @@ export default function ReviewersPage() {
           </div>
         )}
       </section>
-    </main>
+    </div>
   );
 }

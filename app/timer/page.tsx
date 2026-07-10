@@ -28,7 +28,7 @@ export default function TimerPage() {
   };
 
   return (
-    <main className="mx-auto max-w-2xl space-y-8">
+    <div className="mx-auto max-w-2xl space-y-8">
       {/* Page Header */}
       <section aria-labelledby="timer-heading" className="text-center">
         <h1
@@ -110,8 +110,8 @@ export default function TimerPage() {
 
         {/* Completion Message */}
         {isComplete && (
-          <div className="mt-6 rounded-lg bg-green-50 px-6 py-3 text-center">
-            <p className="text-sm font-medium text-green-700">
+          <div className="mt-6 rounded-lg bg-green-50 px-6 py-3 text-center dark:bg-green-900/30">
+            <p className="text-sm font-medium text-green-700 dark:text-green-300">
               Great job! Take a 5-minute break.
             </p>
           </div>
@@ -177,6 +177,6 @@ export default function TimerPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -5,6 +5,13 @@ import { useLocalStorage } from "./useLocalStorage";
 import { StudySession } from "../types";
 
 const DEFAULT_DURATION = 25 * 60; // 25 minutes in seconds
+const MIN_SESSION_SECONDS = 60; // Minimum elapsed time to record a session
+const SESSION_MAX_AGE_DAYS = 30; // Prune sessions older than 30 days
+
+function pruneSessions(sessions: StudySession[]): StudySession[] {
+  const cutoff = Date.now() - SESSION_MAX_AGE_DAYS * 24 * 60 * 60 * 1000;
+  return sessions.filter((s) => new Date(s.date).getTime() >= cutoff);
+}
 
 export function useStudyTimer() {
   const [sessions, setSessions] = useLocalStorage<StudySession[]>(
@@ -16,6 +23,21 @@ export function useStudyTimer() {
   const [elapsedTime, setElapsedTime] = useState(0);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
+  // Prune old sessions on mount
+  const hasPruned = useRef(false);
+  useEffect(() => {
+    if (!hasPruned.current) {
+      hasPruned.current = true;
+      setSessions((prev) => {
+        const pruned = pruneSessions(prev);
+        if (pruned.length !== prev.length) {
+          return pruned;
+        }
+        return prev;
+      });
+    }
+  }, [setSessions]);
+
   const clearTimer = useCallback(() => {
     if (intervalRef.current) {
       clearInterval(intervalRef.current);
@@ -24,7 +46,7 @@ export function useStudyTimer() {
   }, []);
 
   useEffect(() => {
-    if (isRunning && timeRemaining > 0) {
+    if (isRunning) {
       intervalRef.current = setInterval(() => {
         setTimeRemaining((prev) => {
           if (prev <= 1) {
@@ -41,7 +63,7 @@ export function useStudyTimer() {
     }
 
     return clearTimer;
-  }, [isRunning, timeRemaining, clearTimer]);
+  }, [isRunning, clearTimer]);
 
   const start = () => {
     if (timeRemaining > 0) {
@@ -55,7 +77,7 @@ export function useStudyTimer() {
 
   const reset = () => {
     setIsRunning(false);
-    if (elapsedTime > 0) {
+    if (elapsedTime >= MIN_SESSION_SECONDS) {
       const session: StudySession = {
         date: new Date().toISOString(),
         duration: Math.round(elapsedTime / 60),

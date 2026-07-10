@@ -7,9 +7,9 @@ interface ReviewerCardProps {
 }
 
 const difficultyColors: Record<Reviewer["difficulty"], string> = {
-  easy: "bg-green-100 text-green-700",
-  medium: "bg-yellow-100 text-yellow-700",
-  hard: "bg-red-100 text-red-700",
+  easy: "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300",
+  medium: "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300",
+  hard: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300",
 };
 
 const statusLabels: Record<Reviewer["status"], string> = {
@@ -19,9 +19,9 @@ const statusLabels: Record<Reviewer["status"], string> = {
 };
 
 const statusColors: Record<Reviewer["status"], string> = {
-  "not-started": "bg-gray-100 text-gray-600",
-  "in-progress": "bg-blue-100 text-blue-700",
-  completed: "bg-green-100 text-green-700",
+  "not-started": "bg-gray-100 text-gray-600 dark:bg-gray-800/50 dark:text-gray-300",
+  "in-progress": "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300",
+  completed: "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300",
 };
 
 export default function ReviewerCard({
@@ -65,7 +65,7 @@ export default function ReviewerCard({
         <button
           type="button"
           onClick={() => onDelete(reviewer.id)}
-          className="rounded-lg px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:bg-red-50"
+          className="rounded-lg px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20"
           aria-label={`Delete ${reviewer.subject} - ${reviewer.topic}`}
         >
           Delete

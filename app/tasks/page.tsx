@@ -19,7 +19,7 @@ export default function TasksPage() {
   const totalTasks = tasks.length;
 
   return (
-    <main className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-3xl space-y-6">
       {/* Page Header */}
       <section aria-labelledby="tasks-heading">
         <h1
@@ -116,7 +116,7 @@ export default function TasksPage() {
                 <button
                   type="button"
                   onClick={() => deleteTask(task.id)}
-                  className="shrink-0 rounded-lg p-1.5 text-muted transition-colors hover:bg-red-50 hover:text-red-600"
+                  className="shrink-0 rounded-lg p-1.5 text-muted transition-colors hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 dark:hover:text-red-400"
                   aria-label={`Delete task: ${task.text}`}
                 >
                   <svg
@@ -139,6 +139,6 @@ export default function TasksPage() {
           </ul>
         )}
       </section>
-    </main>
+    </div>
   );
 }

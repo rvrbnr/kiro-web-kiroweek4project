@@ -53,7 +53,7 @@ export default function NotesPage() {
   };
 
   return (
-    <main className="mx-auto max-w-4xl space-y-6">
+    <div className="mx-auto max-w-4xl space-y-6">
       {/* Page Header */}
       <section aria-labelledby="notes-heading">
         <h1
@@ -162,7 +162,7 @@ export default function NotesPage() {
                         <button
                           type="button"
                           onClick={() => setDeleteConfirmId(note.id)}
-                          className="rounded-lg px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:bg-red-50"
+                          className="rounded-lg px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20"
                           aria-label={`Delete note from ${formatDate(note.createdAt)}`}
                         >
                           Delete
@@ -203,6 +203,6 @@ export default function NotesPage() {
           </div>
         )}
       </section>
-    </main>
+    </div>
   );
 }
