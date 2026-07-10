@@ -5,6 +5,7 @@ import { useReviewers } from "../hooks/useReviewers";
 import { Reviewer } from "../types";
 import ReviewerCard from "../components/ReviewerCard";
 import ReviewerForm from "../components/ReviewerForm";
+import { Library, Search, Plus, Rocket } from "lucide-react";
 
 export default function ReviewersPage() {
   const {
@@ -39,28 +40,37 @@ export default function ReviewersPage() {
     setDeleteConfirmId(null);
   };
 
-  const statusOptions: { value: Reviewer["status"] | "all"; label: string }[] = [
-    { value: "all", label: "All" },
-    { value: "not-started", label: "Not Started" },
-    { value: "in-progress", label: "In Progress" },
-    { value: "completed", label: "Completed" },
-  ];
+  const statusOptions: { value: Reviewer["status"] | "all"; label: string }[] =
+    [
+      { value: "all", label: "All Missions" },
+      { value: "not-started", label: "Queued" },
+      { value: "in-progress", label: "Active" },
+      { value: "completed", label: "Complete" },
+    ];
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
+    <div className="mx-auto max-w-6xl space-y-6">
       {/* Page Header */}
       <section aria-labelledby="reviewers-heading">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h1
-              id="reviewers-heading"
-              className="text-2xl font-bold text-foreground sm:text-3xl"
-            >
-              Reviewer Manager 📚
-            </h1>
-            <p className="mt-1 text-muted">
-              Organize and track your study reviewers.
-            </p>
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-secondary/20 to-primary/20">
+              <Library
+                className="h-5 w-5 text-secondary"
+                aria-hidden="true"
+              />
+            </div>
+            <div>
+              <h1
+                id="reviewers-heading"
+                className="font-heading text-2xl font-bold text-foreground sm:text-3xl"
+              >
+                <span className="gradient-text">Mission Library</span>
+              </h1>
+              <p className="mt-0.5 text-sm text-muted">
+                Organize and launch your study missions.
+              </p>
+            </div>
           </div>
           <button
             type="button"
@@ -68,10 +78,10 @@ export default function ReviewersPage() {
               setEditingReviewer(null);
               setShowForm(true);
             }}
-            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-gradient-start to-gradient-end px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-primary to-accent-cyan px-5 py-2.5 text-sm font-medium text-white shadow-[0_0_12px_rgba(0,212,255,0.3)] transition-all duration-200 hover:shadow-[0_0_20px_rgba(0,212,255,0.5)] hover:brightness-110"
           >
-            <span aria-hidden="true">+</span>
-            Add Reviewer
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            New Mission
           </button>
         </div>
       </section>
@@ -80,13 +90,13 @@ export default function ReviewersPage() {
       {(showForm || editingReviewer) && (
         <section
           aria-labelledby="form-heading"
-          className="rounded-xl border border-card-border bg-card-bg p-6 shadow-sm"
+          className="rounded-xl border border-card-border bg-card-bg p-6 backdrop-blur-sm"
         >
           <h2
             id="form-heading"
-            className="mb-4 text-lg font-semibold text-foreground"
+            className="font-heading mb-4 text-lg font-semibold text-foreground"
           >
-            {editingReviewer ? "Edit Reviewer" : "Add New Reviewer"}
+            {editingReviewer ? "Edit Mission" : "Launch New Mission"}
           </h2>
           <ReviewerForm
             key={editingReviewer?.id ?? "new"}
@@ -101,31 +111,21 @@ export default function ReviewersPage() {
       )}
 
       {/* Search and Filter */}
-      <section aria-label="Search and filter reviewers">
+      <section aria-label="Search and filter missions">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by subject or topic..."
-              aria-label="Search reviewers"
-              className="w-full rounded-lg border border-card-border bg-card-bg py-2 pr-4 pl-10 text-foreground placeholder:text-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+              placeholder="Search missions..."
+              aria-label="Search missions"
+              className="w-full rounded-lg border border-card-border bg-background-secondary py-2.5 pr-4 pl-10 text-foreground placeholder:text-muted/60 transition-all duration-200 focus:border-accent-cyan/50 focus:shadow-[0_0_12px_rgba(0,212,255,0.15)] focus:ring-1 focus:ring-accent-cyan/30 focus:outline-none"
             />
-            <svg
-              className="absolute top-2.5 left-3 h-5 w-5 text-muted"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+            <Search
+              className="absolute top-3 left-3 h-4.5 w-4.5 text-muted"
               aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
-            </svg>
+            />
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -134,10 +134,10 @@ export default function ReviewersPage() {
                 key={option.value}
                 type="button"
                 onClick={() => setStatusFilter(option.value)}
-                className={`rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
+                className={`rounded-full px-4 py-2 text-xs font-medium transition-all duration-200 ${
                   statusFilter === option.value
-                    ? "bg-gradient-to-r from-gradient-start to-gradient-end text-white"
-                    : "border border-card-border bg-card-bg text-muted hover:text-foreground"
+                    ? "bg-gradient-to-r from-primary to-accent-cyan text-white shadow-[0_0_10px_rgba(0,212,255,0.3)]"
+                    : "border border-card-border bg-background-secondary text-muted hover:border-primary/30 hover:text-foreground"
                 }`}
               >
                 {option.label}
@@ -148,13 +148,22 @@ export default function ReviewersPage() {
       </section>
 
       {/* Reviewer Cards Grid */}
-      <section aria-label="Reviewers list">
+      <section aria-label="Missions list">
         {filteredReviewers.length === 0 ? (
-          <div className="rounded-xl border border-card-border bg-card-bg p-10 text-center">
-            <p className="text-lg text-muted">
+          <div className="rounded-xl border border-card-border bg-card-bg p-12 text-center backdrop-blur-sm">
+            <Rocket
+              className="mx-auto mb-3 h-10 w-10 text-muted/40"
+              aria-hidden="true"
+            />
+            <p className="text-lg font-medium text-foreground/70">
               {searchQuery || statusFilter !== "all"
-                ? "No reviewers match your search criteria."
-                : "No reviewers yet. Add your first reviewer to get started!"}
+                ? "No missions match your search criteria."
+                : "No missions discovered yet."}
+            </p>
+            <p className="mt-1 text-sm text-muted">
+              {searchQuery || statusFilter !== "all"
+                ? "Try adjusting your filters to explore more."
+                : "Begin your exploration by launching a new mission!"}
             </p>
           </div>
         ) : (
@@ -169,25 +178,25 @@ export default function ReviewersPage() {
                   }}
                   onDelete={(id) => setDeleteConfirmId(id)}
                 />
-                {/* Delete Confirmation */}
+                {/* Delete Confirmation Overlay */}
                 {deleteConfirmId === reviewer.id && (
-                  <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-black/60">
-                    <div className="rounded-lg bg-card-bg p-4 text-center shadow-lg">
-                      <p className="mb-3 text-sm font-medium text-foreground">
-                        Delete this reviewer?
+                  <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-background/80 backdrop-blur-sm">
+                    <div className="rounded-lg border border-red-500/30 bg-card-bg p-5 text-center shadow-[0_0_20px_rgba(239,68,68,0.15)]">
+                      <p className="mb-4 text-sm font-medium text-foreground">
+                        Abort this mission?
                       </p>
-                      <div className="flex gap-2">
+                      <div className="flex justify-center gap-2">
                         <button
                           type="button"
                           onClick={() => handleDeleteConfirm(reviewer.id)}
-                          className="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-700"
+                          className="rounded-lg bg-red-500/90 px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-red-500"
                         >
-                          Delete
+                          Confirm
                         </button>
                         <button
                           type="button"
                           onClick={() => setDeleteConfirmId(null)}
-                          className="rounded-lg border border-card-border px-3 py-1.5 text-xs font-medium text-muted hover:text-foreground"
+                          className="rounded-lg border border-card-border px-4 py-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
                         >
                           Cancel
                         </button>
