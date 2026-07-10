@@ -1,0 +1,37 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Build the complete FocusForge application foundation: TypeScript types, localStorage utility hooks, global styles with blue/purple gradient theme, and the main app layout with navigation sidebar.",
+  "status": "completed",
+  "steps": [
+    "Create app/types/index.ts with TypeScript interfaces: Reviewer (id, subject, topic, difficulty: 'easy'|'medium'|'hard', estimatedTime: number, status: 'not-started'|'in-progress'|'completed', createdAt), StudyTask (id, text, completed, createdAt), QuickNote (id, content, createdAt, updatedAt), StudySession (date, duration in minutes)",
+    "Create app/hooks/useLocalStorage.ts - a generic 'use client' hook that syncs React state with localStorage, handling SSR (window check), JSON parse/stringify, and providing [value, setValue] tuple",
+    "Create app/hooks/useReviewers.ts - 'use client' hook using useLocalStorage for CRUD operations on reviewers (add, edit, delete, search, filter by status)",
+    "Create app/hooks/useStudyTasks.ts - 'use client' hook for daily study checklist (add, toggle complete, delete tasks)",
+    "Create app/hooks/useQuickNotes.ts - 'use client' hook for notes CRUD (create, edit, delete)",
+    "Create app/hooks/useStudyTimer.ts - 'use client' hook for Pomodoro timer (25 min default, start, pause, reset, track elapsed time, store sessions in localStorage)",
+    "Update app/globals.css to define a modern student productivity theme with soft blue-purple gradient variables, using @theme inline for custom colors (--color-primary: blue-600 range, --color-secondary: purple-600 range, --color-accent for highlights)",
+    "Update app/layout.tsx: change metadata title to 'FocusForge - Study Planner & Reviewer Organizer', description to match tagline. Keep Geist fonts. Use semantic HTML structure.",
+    "Create app/components/Sidebar.tsx - 'use client' responsive navigation sidebar with links to Dashboard, Reviewers, Study Tasks, Focus Timer, Quick Notes. Use semantic <nav> with <ul>/<li>. Include icons (SVG or emoji). Collapsible on mobile (hamburger menu). Styled with blue-purple gradient background.",
+    "Create app/components/Header.tsx - app header with FocusForge branding, tagline 'Plan smarter. Study better. Track your progress.' Use semantic <header> element.",
+    "Update app/page.tsx to be the Dashboard page: use semantic <main>/<section>/<article> elements. Display welcome message, today's progress stats (total reviewers, completed tasks, study time today) using the hooks. Show clean cards with rounded corners. This is a client component using the hooks.",
+    "Create app/components/ProgressBar.tsx - reusable progress bar component showing percentage with filled bar visual (using Tailwind gradient)",
+    "Create app/components/StatsCard.tsx - reusable card component for dashboard stats (icon, label, value) with clean card design, rounded corners, subtle shadow"
+  ],
+  "acceptance_criteria": [
+    "npm run build succeeds with no TypeScript errors",
+    "npm run lint passes with no errors",
+    "App has a responsive sidebar navigation that collapses on mobile",
+    "Dashboard page displays stats cards for reviewers count, completed tasks, and study time",
+    "All data hooks properly read/write to localStorage",
+    "Semantic HTML is used: header, nav, main, section, article elements",
+    "Tailwind responsive classes are used throughout (sm:, md:, lg: breakpoints)",
+    "Blue-purple gradient theme is visible in the sidebar and accent elements"
+  ],
+  "verification": [
+    "source /root/.nvm/nvm.sh && nvm use 22 && cd /projects/sandbox/kiro-web-kiroweek4project && npm run build",
+    "source /root/.nvm/nvm.sh && nvm use 22 && cd /projects/sandbox/kiro-web-kiroweek4project && npm run lint"
+  ],
+  "blocked_reason": null,
+  "findings": "React 19 eslint plugin (react-hooks/set-state-in-effect) prohibits calling setState directly within useEffect. Resolved by using useState initializer function with getStorageValue helper and useSyncExternalStore for hydration safety. Build and lint pass clean. The layout footer uses new Date().getFullYear() which is fine in a server component as it is computed at build time."
+}
